@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseTranscript, toUtterances } from '../src/core/parser';
 import { extract, extractDecisions, extractActions, extractWithLlm } from '../src/core/extract';
+import type { LlmExtractor } from '../src/core/extract';
 
 const fixture = readFileSync(join(__dirname, 'fixtures/sample-transcript.txt'), 'utf8');
 const utterances = toUtterances(parseTranscript(fixture, 'sample-transcript.txt'), 'mtg-1');
@@ -55,9 +56,17 @@ describe('extractWithLlm', () => {
     expect(r.decisions.length).toBeGreaterThan(0);
   });
   it('uses LLM result when provided', async () => {
+    const u = utterances[0];
+    const fake: LlmExtractor = { extract: async () => ({ decisions: [{ id: 'd1', meetingId: 'mtg-1', type: 'decision' as const, text: 'from llm', status: 'confirmed', provenance: { utteranceId: u.id, speaker: u.speaker, startMs: u.startMs, quote: u.text }, tags: [], createdAt: now() }], actionItems: [] }) };
+    const r = await extractWithLlm(utterances, 'mtg-1', fake, now);
+    expect(r.decisions).toHaveLength(1);
+    expect(r.decisions[0].id).toBe('d1');
+  });
+
+  it('falls back when LLM returns empty result', async () => {
     const fake = { extract: async () => ({ decisions: [], actionItems: [] }) };
     const r = await extractWithLlm(utterances, 'mtg-1', fake, now);
-    expect(r.decisions).toEqual([]);
+    expect(r.decisions.length).toBeGreaterThan(0);
   });
   it('falls back when LLM returns null', async () => {
     const fake = { extract: async () => null };

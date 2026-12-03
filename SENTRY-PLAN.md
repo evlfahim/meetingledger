@@ -30,7 +30,7 @@ Core logic lives in a framework-agnostic TypeScript package (src/core) with no U
 - [x] 2. Define the data model (Meeting, Utterance, Decision, ActionItem, Task) as TypeScript types and validate with a sample transcript fixture
 - [x] 3. Implement transcript parser (.txt/.vtt/.srt) producing timestamped utterances; test with fixture
 - [x] 4. Implement rule-based extraction of decisions and action items (keywords, 'decided', 'TODO', assignee patterns) with provenance; test against fixture
-- [ ] 5. Add optional local LLM extraction hook (behind an interface, no network required by default)
+- [x] 5. Add optional local LLM extraction hook (behind an interface, no network required by default)
 - [ ] 6. Implement SQLite storage layer (meetings, utterances, decisions, actions, tasks) with CRUD and queries; test with in-memory DB
 - [ ] 7. Implement task linking: actions linked to tasks with status (open/done) and assignee; test round-trip
 - [ ] 8. Implement one-click export to Markdown (Obsidian-compatible), CSV, and JSON with provenance; test output snapshots

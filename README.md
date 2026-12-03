@@ -83,6 +83,8 @@ To wrap it as an Obsidian plugin:
 3. Register a sidebar view that renders the ledger from `LedgerStore` (or from vault notes) and offers export/link actions.
 4. Keep the plugin thin: all parsing/extraction/storage logic stays in the core package so the web UI, CLI and plugin share one implementation.
 
+A minimal, dependency-free example lives at `examples/obsidian-plugin/main.ts` (`importTranscriptIntoVault`). It imports the core by package name, parses a transcript, extracts decisions/actions, stores them in an in-memory `LedgerStore`, exports Markdown, and writes it to the vault through a tiny `VaultLike` interface. It is exercised by `test/obsidian-plugin.test.ts`, which runs the full pipeline against the sample fixture and asserts the vault note is created with the expected sections — a smoke test that the core is importable from a plugin context.
+
 ## Development
 
 ```bash

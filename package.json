@@ -28,5 +28,9 @@
   },
   "bin": {
     "meetingledger": "dist/src/cli/main.js"
+  },
+  "exports": {
+    ".": "./src/core/index.ts",
+    "./package.json": "./package.json"
   }
 }

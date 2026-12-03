@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 describe('multi-import into one DB', () => {
   it('imports two transcripts without UNIQUE constraint failures', () => {
-    const store = new LedgerStore(':memory:');
+    const store = new LedgerStore({ path: ':memory:' });
     const fixture = readFileSync(join(__dirname, 'fixtures', 'sample-transcript.txt'), 'utf8');
     for (const [i, mid] of ['m-a', 'm-b'].entries()) {
       const parsed = parseTranscript(fixture, `sample-${i}.txt`);

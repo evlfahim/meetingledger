@@ -39,5 +39,5 @@ Core logic lives in a framework-agnostic TypeScript package (src/core) with no U
 - [x] 11. Write README: how to install, run the web UI and CLI, import a transcript, export to Obsidian, and how to wrap the core as an Obsidian plugin
 - [x] 12. Prefix generated utterance/decision/action IDs with the meeting ID (e.g. utt-<meetingId>-1) in parser/extractor and re-test multi-import into one DB
 - [x] 13. Catch ENOENT in CLI import and print a clean 'file not found: <path>' error with exit code 1
-- [ ] 14. Add a regression test importing two transcripts into the same SQLite DB and asserting no UNIQUE constraint failure
+- [x] 14. Add a regression test importing two transcripts into the same SQLite DB and asserting no UNIQUE constraint failure
 - [ ] 15. Verify Obsidian plugin wrapper path (core import from a plugin context) with a minimal smoke test or documented example

@@ -62,3 +62,21 @@ describe('CLI import missing file', () => {
     expect(stderr).not.toMatch(/at /);
   });
 });
+
+describe('CLI multi-import regression', () => {
+  it('imports two transcripts into the same DB file without UNIQUE constraint failure', () => {
+    const dir2 = mkdtempSync(join(tmpdir(), 'ml-cli-multi-'));
+    const db2 = join(dir2, 'multi.db');
+    try {
+      const out1 = run(['import', 'test/fixtures/sample-transcript.txt', '--db', db2, '--title', 'First']);
+      const out2 = run(['import', 'test/fixtures/sample-transcript.txt', '--db', db2, '--title', 'Second']);
+      expect(out1).toMatch(/Imported "First"/);
+      expect(out2).toMatch(/Imported "Second"/);
+      const list = run(['list', '--db', db2]);
+      expect(list).toMatch(/First/);
+      expect(list).toMatch(/Second/);
+    } finally {
+      rmSync(dir2, { recursive: true, force: true });
+    }
+  }, 30000);
+});

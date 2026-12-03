@@ -1,7 +1,7 @@
 import {
   parseTranscript, toUtterances, extract, exportLedger, formatMs,
   type Ledger, type Decision, type ActionItem, type Task, type Meeting,
-} from '../core/index';
+} from '../core/index.js';
 
 const app = document.getElementById('app')!;
 

@@ -1,4 +1,4 @@
-import type { Meeting, Utterance, Decision, ActionItem, Task, Ledger } from './types';
+import type { Meeting, Utterance, Decision, ActionItem, Task, Ledger } from './types.js';
 
 export class ValidationError extends Error {
   constructor(public readonly issues: string[]) {

@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import type { Meeting, Utterance, Decision, ActionItem, Task, Ledger, Provenance } from '../model/types';
+import type { Meeting, Utterance, Decision, ActionItem, Task, Ledger, Provenance } from '../model/types.js';
 
 export interface LedgerStoreOptions {
   path?: string; // ':memory:' or file path

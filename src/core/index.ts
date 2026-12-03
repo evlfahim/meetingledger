@@ -4,8 +4,8 @@ export function greet(): string {
   return 'MeetingLedger core';
 }
 
-export * from './model';
-export * from './parser';
-export * from './extract';
-export * from './storage';
-export * from './export';
+export * from './model/index.js';
+export * from './parser/index.js';
+export * from './extract/index.js';
+export * from './storage/index.js';
+export * from './export/index.js';

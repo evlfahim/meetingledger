@@ -1,8 +1,8 @@
 /** Optional local-LLM extraction hook. No network required by default. */
 import { spawn } from 'node:child_process';
-import type { ActionItem, Decision, Utterance } from '../model/types';
-import { validateDecision, validateActionItem } from '../model/validate';
-import { extract } from './extract';
+import type { ActionItem, Decision, Utterance } from '../model/types.js';
+import { validateDecision, validateActionItem } from '../model/validate.js';
+import { extract } from './extract.js';
 
 export interface LlmExtractor {
   /**

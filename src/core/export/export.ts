@@ -1,4 +1,4 @@
-import type { Ledger, Decision, ActionItem, Task, Provenance } from '../model/types';
+import type { Ledger, Decision, ActionItem, Task, Provenance } from '../model/types.js';
 
 export type ExportFormat = 'markdown' | 'csv' | 'json';
 

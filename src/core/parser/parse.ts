@@ -1,5 +1,5 @@
 /** Transcript parser: .txt / .vtt / .srt -> timestamped utterances. */
-import type { TranscriptFormat, Utterance } from '../model/types';
+import type { TranscriptFormat, Utterance } from '../model/types.js';
 
 export interface ParsedUtterance {
   speaker: string;

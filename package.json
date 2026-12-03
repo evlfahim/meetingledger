@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "description": "Local-first ledger that turns meeting transcripts into linked decisions and action items with provenance",
   "type": "module",
-  "main": "dist/core/index.js",
-  "types": "dist/core/index.d.ts",
+  "main": "dist/src/core/index.js",
+  "types": "dist/src/core/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
@@ -12,16 +12,21 @@
     "typecheck": "tsc --noEmit",
     "dev": "vite",
     "build:ui": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cli": "tsx src/cli/main.ts"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0"
+  },
+  "bin": {
+    "meetingledger": "dist/src/cli/main.js"
   }
 }

@@ -1,5 +1,5 @@
 /** Rule-based extraction of decisions and action items from utterances. */
-import type { ActionItem, Decision, Utterance } from '../model/types';
+import type { ActionItem, Decision, Utterance } from '../model/types.js';
 
 export interface ExtractOptions {
   meetingId: string;

@@ -1,0 +1,50 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const CLI = ['tsx', 'src/cli/main.ts'];
+let dir: string;
+let db: string;
+
+function run(args: string[]): string {
+  return execFileSync('npx', [...CLI, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+}
+
+beforeAll(() => {
+  dir = mkdtempSync(join(tmpdir(), 'ml-cli-'));
+  db = join(dir, 'test.db');
+});
+afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
+
+describe('CLI', () => {
+  it('imports a transcript', () => {
+    const out = run(['import', 'test/fixtures/sample-transcript.txt', '--db', db, '--title', 'CLI Test']);
+    expect(out).toMatch(/Imported "CLI Test"/);
+    expect(out).toMatch(/decisions/);
+  });
+
+  it('lists meetings', () => {
+    const out = run(['list', '--db', db]);
+    expect(out).toMatch(/CLI Test/);
+  });
+
+  it('exports markdown to stdout', () => {
+    const list = run(['list', '--db', db]);
+    const id = list.trim().split(/\s+/)[0];
+    const out = run(['export', id, '--db', db, '--format', 'markdown']);
+    expect(out).toContain('# CLI Test');
+    expect(out).toContain('## Decisions');
+  });
+
+  it('exports json to a file', () => {
+    const list = run(['list', '--db', db]);
+    const id = list.trim().split(/\s+/)[0];
+    const outFile = join(dir, 'out.json');
+    run(['export', id, '--db', db, '--format', 'json', '--out', outFile]);
+    const parsed = JSON.parse(readFileSync(outFile, 'utf8'));
+    expect(parsed.meeting.title).toBe('CLI Test');
+    expect(parsed.decisions.length).toBeGreaterThan(0);
+  });
+});

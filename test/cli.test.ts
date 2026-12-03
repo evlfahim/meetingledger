@@ -48,3 +48,17 @@ describe('CLI', () => {
     expect(parsed.decisions.length).toBeGreaterThan(0);
   });
 });
+
+describe('CLI import missing file', () => {
+  it('prints clean error and exits 1', () => {
+    let code = 0; let stderr = '';
+    try {
+      execFileSync('npx', [...CLI, 'import', 'does-not-exist.txt', '--db', db], { encoding: 'utf8', stdio: ['ignore','pipe','pipe'] });
+    } catch (e: any) {
+      code = e.status; stderr = e.stderr;
+    }
+    expect(code).toBe(1);
+    expect(stderr).toMatch(/file not found: does-not-exist\.txt/);
+    expect(stderr).not.toMatch(/at /);
+  });
+});

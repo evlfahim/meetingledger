@@ -46,7 +46,16 @@ function dbPath(flags: Record<string, string | boolean>): string {
 function cmdImport(args: string[], flags: Record<string, string | boolean>): void {
   const file = args[0];
   if (!file) usage();
-  const content = readFileSync(file, 'utf8');
+  let content: string;
+  try {
+    content = readFileSync(file, 'utf8');
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+      console.error(`file not found: ${file}`);
+      process.exit(1);
+    }
+    throw err;
+  }
   const ext = extname(file).slice(1).toLowerCase() as TranscriptFormat;
   const fmt: TranscriptFormat = ext === 'vtt' || ext === 'srt' || ext === 'txt' ? ext : 'txt';
   const parsed = parseTranscript(content, file);

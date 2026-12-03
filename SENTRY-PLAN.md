@@ -34,6 +34,6 @@ Core logic lives in a framework-agnostic TypeScript package (src/core) with no U
 - [x] 6. Implement SQLite storage layer (meetings, utterances, decisions, actions, tasks) with CRUD and queries; test with in-memory DB
 - [x] 7. Implement task linking: actions linked to tasks with status (open/done) and assignee; test round-trip
 - [x] 8. Implement one-click export to Markdown (Obsidian-compatible), CSV, and JSON with provenance; test output snapshots
-- [ ] 9. Build the local web UI (Vite): import transcript, view ledger, filter/search, export button; verify with `npm run dev`
+- [x] 9. Build the local web UI (Vite): import transcript, view ledger, filter/search, export button; verify with `npm run dev`
 - [ ] 10. Add CLI entry point (`meetingledger import/export/list`) wrapping the core library; test via CLI
 - [ ] 11. Write README: how to install, run the web UI and CLI, import a transcript, export to Obsidian, and how to wrap the core as an Obsidian plugin

@@ -26,7 +26,7 @@ TypeScript/Node (core library) + plain web UI (Vite) + SQLite (better-sqlite3) f
 Core logic lives in a framework-agnostic TypeScript package (src/core) with no UI imports; the Obsidian plugin (later) imports the same package and renders a sidebar/command palette, reading/writing vault markdown notes and the local SQLite ledger
 
 ## Steps
-- [ ] 1. Set up npm project with TypeScript, vitest, and a src/core + src/ui layout; run `npm test` to confirm the harness passes
+- [x] 1. Set up npm project with TypeScript, vitest, and a src/core + src/ui layout; run `npm test` to confirm the harness passes
 - [ ] 2. Define the data model (Meeting, Utterance, Decision, ActionItem, Task) as TypeScript types and validate with a sample transcript fixture
 - [ ] 3. Implement transcript parser (.txt/.vtt/.srt) producing timestamped utterances; test with fixture
 - [ ] 4. Implement rule-based extraction of decisions and action items (keywords, 'decided', 'TODO', assignee patterns) with provenance; test against fixture

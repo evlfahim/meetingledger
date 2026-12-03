@@ -29,7 +29,7 @@ Core logic lives in a framework-agnostic TypeScript package (src/core) with no U
 - [x] 1. Set up npm project with TypeScript, vitest, and a src/core + src/ui layout; run `npm test` to confirm the harness passes
 - [x] 2. Define the data model (Meeting, Utterance, Decision, ActionItem, Task) as TypeScript types and validate with a sample transcript fixture
 - [x] 3. Implement transcript parser (.txt/.vtt/.srt) producing timestamped utterances; test with fixture
-- [ ] 4. Implement rule-based extraction of decisions and action items (keywords, 'decided', 'TODO', assignee patterns) with provenance; test against fixture
+- [x] 4. Implement rule-based extraction of decisions and action items (keywords, 'decided', 'TODO', assignee patterns) with provenance; test against fixture
 - [ ] 5. Add optional local LLM extraction hook (behind an interface, no network required by default)
 - [ ] 6. Implement SQLite storage layer (meetings, utterances, decisions, actions, tasks) with CRUD and queries; test with in-memory DB
 - [ ] 7. Implement task linking: actions linked to tasks with status (open/done) and assignee; test round-trip

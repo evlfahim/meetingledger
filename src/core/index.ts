@@ -7,3 +7,4 @@ export function greet(): string {
 export * from './model';
 export * from './parser';
 export * from './extract';
+export * from './storage';

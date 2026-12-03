@@ -5,3 +5,4 @@ export function greet(): string {
 }
 
 export * from './model';
+export * from './parser';

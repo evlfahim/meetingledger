@@ -8,3 +8,4 @@ export * from './model';
 export * from './parser';
 export * from './extract';
 export * from './storage';
+export * from './export';

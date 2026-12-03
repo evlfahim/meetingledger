@@ -1,0 +1,7 @@
+[00:00:01] Alice: Welcome everyone. Let's review the roadmap.
+[00:00:08] Bob: The API migration is on track.
+[00:00:15] Alice: We decided to ship the v2 API on 2026-12-15.
+[00:00:22] Bob: Great. I will own the migration docs by Friday.
+[00:00:30] Carol: Can we also decide on the pricing model?
+[00:00:38] Alice: We decided to keep the current pricing model for now.
+[00:00:45] Carol: Action item: Bob to draft the migration runbook by 2026-12-10.

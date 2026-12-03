@@ -1,0 +1,56 @@
+{
+  "meeting": {
+    "id": "mtg-001",
+    "title": "Roadmap sync",
+    "date": "2026-12-03",
+    "sourceFile": "sample-transcript.txt",
+    "format": "txt",
+    "tags": ["roadmap"],
+    "createdAt": "2026-12-03T12:00:00.000Z"
+  },
+  "utterances": [
+    { "id": "u-1", "meetingId": "mtg-001", "speaker": "Alice", "startMs": 1000, "endMs": 7000, "text": "Welcome everyone. Let's review the roadmap.", "index": 0 },
+    { "id": "u-2", "meetingId": "mtg-001", "speaker": "Bob", "startMs": 8000, "endMs": 14000, "text": "The API migration is on track.", "index": 1 },
+    { "id": "u-3", "meetingId": "mtg-001", "speaker": "Alice", "startMs": 15000, "endMs": 21000, "text": "We decided to ship the v2 API on 2026-12-15.", "index": 2 },
+    { "id": "u-4", "meetingId": "mtg-001", "speaker": "Bob", "startMs": 22000, "endMs": 29000, "text": "Great. I will own the migration docs by Friday.", "index": 3 },
+    { "id": "u-5", "meetingId": "mtg-001", "speaker": "Carol", "startMs": 30000, "endMs": 37000, "text": "Can we also decide on the pricing model?", "index": 4 },
+    { "id": "u-6", "meetingId": "mtg-001", "speaker": "Alice", "startMs": 38000, "endMs": 44000, "text": "We decided to keep the current pricing model for now.", "index": 5 },
+    { "id": "u-7", "meetingId": "mtg-001", "speaker": "Carol", "startMs": 45000, "endMs": 60000, "text": "Action item: Bob to draft the migration runbook by 2026-12-10.", "index": 6 }
+  ],
+  "decisions": [
+    {
+      "id": "d-1", "meetingId": "mtg-001", "type": "decision",
+      "text": "Ship the v2 API on 2026-12-15",
+      "status": "confirmed",
+      "provenance": { "utteranceId": "u-3", "speaker": "Alice", "startMs": 15000, "quote": "We decided to ship the v2 API on 2026-12-15." },
+      "tags": ["api"],
+      "createdAt": "2026-12-03T12:00:00.000Z"
+    },
+    {
+      "id": "d-2", "meetingId": "mtg-001", "type": "decision",
+      "text": "Keep the current pricing model for now",
+      "status": "confirmed",
+      "provenance": { "utteranceId": "u-6", "speaker": "Alice", "startMs": 38000, "quote": "We decided to keep the current pricing model for now." },
+      "tags": ["pricing"],
+      "createdAt": "2026-12-03T12:00:00.000Z"
+    }
+  ],
+  "actionItems": [
+    {
+      "id": "a-1", "meetingId": "mtg-001",
+      "text": "Bob to draft the migration runbook",
+      "assignee": "Bob", "dueDate": "2026-12-10", "status": "open",
+      "provenance": { "utteranceId": "u-7", "speaker": "Carol", "startMs": 45000, "quote": "Action item: Bob to draft the migration runbook by 2026-12-10." },
+      "taskId": "t-1",
+      "createdAt": "2026-12-03T12:00:00.000Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-1", "title": "Draft the migration runbook",
+      "status": "open", "assignee": "Bob", "dueDate": "2026-12-10",
+      "tags": ["api"], "sourceActionId": "a-1",
+      "createdAt": "2026-12-03T12:00:00.000Z", "updatedAt": "2026-12-03T12:00:00.000Z"
+    }
+  ]
+}

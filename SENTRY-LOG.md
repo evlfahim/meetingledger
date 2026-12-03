@@ -1,0 +1,2 @@
+- 2026-12-03 12:27 Step 1 done: Set up MeetingLedger npm project: TypeScript (strict), vitest, src/core + src/ui layout, smoke test passing (npm test green), typecheck clean.
+- 2026-12-03 12:40 Step 2 done: Data model (Meeting, Utterance, Decision, ActionItem, Task, Ledger) in src/core/model with validators; sample transcript fixture + sample ledger JSON; 5 model tests green; typecheck clean.

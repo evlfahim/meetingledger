@@ -175,10 +175,6 @@ export class LedgerStore {
     this.db.prepare(`UPDATE actions SET status = ? WHERE id = ?`).run(status, id);
   }
 
-  linkActionToTask(actionId: string, taskId: string | null): void {
-    this.db.prepare(`UPDATE actions SET taskId = ? WHERE id = ?`).run(taskId, actionId);
-  }
-
   // ---------- tasks ----------
   insertTask(t: Task): void {
     this.db.prepare(`INSERT INTO tasks (id,title,description,status,assignee,dueDate,tags,sourceActionId,createdAt,updatedAt) VALUES (?,?,?,?,?,?,?,?,?,?)`)
@@ -221,6 +217,81 @@ export class LedgerStore {
 
   deleteTask(id: string): void {
     this.db.prepare(`DELETE FROM tasks WHERE id = ?`).run(id);
+  }
+
+  // ---------- task linking ----------
+  createTaskFromAction(actionId: string, overrides: Partial<Pick<Task, 'title' | 'description' | 'assignee' | 'dueDate' | 'tags'>> = {}): Task {
+    const action = this.listActions({}).find((a) => a.id === actionId);
+    if (!action) throw new Error(`action ${actionId} not found`);
+    const now = new Date().toISOString();
+    const task: Task = {
+      id: `task-${actionId}`,
+      title: overrides.title ?? action.text,
+      description: overrides.description ?? action.text,
+      status: action.status === 'done' ? 'done' : action.status === 'cancelled' ? 'cancelled' : 'open',
+      assignee: overrides.assignee ?? action.assignee,
+      dueDate: overrides.dueDate ?? action.dueDate,
+      tags: overrides.tags ?? [],
+      sourceActionId: actionId,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.insertTask(task);
+    this.linkActionToTask(actionId, task.id);
+    return task;
+  }
+
+  linkActionToTask(actionId: string, taskId: string | null): void {
+    this.db.prepare(`UPDATE actions SET taskId = ? WHERE id = ?`).run(taskId, actionId);
+    if (taskId) {
+      const t = this.getTask(taskId);
+      if (t && t.sourceActionId !== actionId) {
+        this.db.prepare(`UPDATE tasks SET sourceActionId = ?, updatedAt = ? WHERE id = ?`)
+          .run(actionId, new Date().toISOString(), taskId);
+      }
+    }
+  }
+
+  unlinkAction(actionId: string): void {
+    const action = this.listActions({}).find((a) => a.id === actionId);
+    if (!action) return;
+    if (action.taskId) {
+      const t = this.getTask(action.taskId);
+      if (t && t.sourceActionId === actionId) {
+        this.db.prepare(`UPDATE tasks SET sourceActionId = NULL, updatedAt = ? WHERE id = ?`)
+          .run(new Date().toISOString(), t.id);
+      }
+    }
+    this.linkActionToTask(actionId, null);
+  }
+
+  getTasksForAction(actionId: string): Task[] {
+    return this.listTasks().filter((t) => t.sourceActionId === actionId);
+  }
+
+  updateTaskStatus(id: string, status: Task['status']): void {
+    const t = this.getTask(id);
+    if (!t) throw new Error(`task ${id} not found`);
+    this.updateTask(id, { status });
+    if (t.sourceActionId) {
+      const action = this.listActions({}).find((a) => a.id === t.sourceActionId);
+      if (action) {
+        const mapped: ActionItem['status'] = status === 'done' ? 'done' : status === 'cancelled' ? 'cancelled' : status === 'in_progress' ? 'in_progress' : 'open';
+        this.updateActionStatus(action.id, mapped);
+      }
+    }
+  }
+
+  updateActionStatusAndSync(id: string, status: ActionItem['status']): void {
+    this.updateActionStatus(id, status);
+    const action = this.listActions({}).find((a) => a.id === id);
+    if (action?.taskId) {
+      const t = this.getTask(action.taskId);
+      if (t) {
+        const mapped: Task['status'] = status === 'done' ? 'done' : status === 'cancelled' ? 'cancelled' : status === 'in_progress' ? 'in_progress' : 'open';
+        this.updateTask(t.id, { status: mapped });
+      }
+    }
   }
 
   // ---------- ledger ----------

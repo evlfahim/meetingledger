@@ -48,7 +48,7 @@ export function extractDecisions(utterances: Utterance[], opts: ExtractOptions):
       if (/\b(decide|decision|decide on|should we|can we)\b/i.test(text)) {
         n++;
         out.push({
-          id: `dec-${n}`,
+          id: `dec-${opts.meetingId}-${n}`,
           meetingId: opts.meetingId,
           type: 'question',
           text: cleanText(text),
@@ -63,7 +63,7 @@ export function extractDecisions(utterances: Utterance[], opts: ExtractOptions):
     if (DECISION_RE.test(text)) {
       n++;
       out.push({
-        id: `dec-${n}`,
+        id: `dec-${opts.meetingId}-${n}`,
         meetingId: opts.meetingId,
         type: 'decision',
         text: cleanText(text),
@@ -89,7 +89,7 @@ export function extractActions(utterances: Utterance[], opts: ExtractOptions): A
     if (!ACTION_RE.test(text)) continue;
     n++;
     out.push({
-      id: `act-${n}`,
+      id: `act-${opts.meetingId}-${n}`,
       meetingId: opts.meetingId,
       text: cleanText(text),
       assignee: extractAssignee(text, u.speaker),

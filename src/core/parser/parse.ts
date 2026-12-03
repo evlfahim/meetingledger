@@ -120,7 +120,7 @@ export function toUtterances(
   idPrefix = 'utt'
 ): Utterance[] {
   return parsed.map((p, i) => ({
-    id: `${idPrefix}-${i + 1}`,
+    id: `${idPrefix}-${meetingId}-${i + 1}`,
     meetingId,
     speaker: p.speaker,
     startMs: p.startMs,

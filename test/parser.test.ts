@@ -67,7 +67,7 @@ describe('toUtterances', () => {
     const parsed = parseTranscript(fixture, 'sample-transcript.txt');
     const utterances = toUtterances(parsed, 'mtg-1');
     expect(utterances).toHaveLength(7);
-    expect(utterances[0]).toMatchObject({ id: 'utt-1', meetingId: 'mtg-1', index: 0 });
-    expect(utterances[6].id).toBe('utt-7');
+    expect(utterances[0]).toMatchObject({ id: 'utt-mtg-1-1', meetingId: 'mtg-1', index: 0 });
+    expect(utterances[6].id).toBe('utt-mtg-1-7');
   });
 });
